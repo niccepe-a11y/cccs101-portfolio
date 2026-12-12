@@ -11,7 +11,7 @@
 
 <header class="site-header">
     <div class="logo">
-        <a href="index.html">CCCS 101 Portfolio</a>
+        <a href="index.html">Nica L. Cepe</a>
     </div>
 <nav class="main-nav" aria-label="Main Navigation">
     <ul class="nav-links">
@@ -27,67 +27,36 @@
 
 <main id="main-content" class="container">
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>Computing in Other Fields</h1>
+        <p class="subtitle">How computing helps healthcare, agriculture, and my own school</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="applied-fields">
+        <h2>Applied Fields</h2>
         <div class="cards-grid">
 <article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
+    <h3>Healthcare: Digital Health Records</h3>
+    <p class="artifact-meta">Field 1 | Health informatics</p>
+    <p><strong>What computing does:</strong> A database stores a patient's visits, test results, and medicines, so a nurse or doctor can look them up in seconds instead of searching through paper files.</p>
+    <p><strong>Why it matters here:</strong> A clinic can see a patient's history right away, which helps avoid repeated tests and wrong medicines, especially for patients who visit more than one health center.</p>
 </article>
 
 <article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
-END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
+    <h3>Agriculture: Weather and Crop Data</h3>
+    <p class="artifact-meta">Field 2 | Agricultural computing</p>
+    <p><strong>What computing does:</strong> Software reads weather data and field records and shows farmers when rain is coming and which crops are at risk.</p>
+    <p><strong>Why it matters here:</strong> The Bicol Region has many farmers and often gets typhoons, so earlier warnings give them time to harvest early or protect their crops.</p>
 </article>
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-    </section>
+    <section class="project-group" id="emerging-tech">
+        <h2>Emerging Technology: Internet of Things</h2>
+        <p>The Internet of Things (IoT) means everyday objects that have small sensors and can send data over the Internet. A soil sensor, for example, can measure how wet the ground is and send the number to a phone. The phone app reads the data and tells the farmer when to water. IoT saves time because people do not have to check everything by hand. However, many small devices can also be hacked if they use weak passwords, so they must be protected.</p>
 
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-        </div>
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="iot-table-caption">
 <table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
+    <caption id="iot-table-caption">One benefit and one risk of the Internet of Things</caption>
     <thead>
         <tr>
             <th scope="col">Aspect</th>
@@ -98,33 +67,45 @@ END</code></pre>
     <tbody>
         <tr>
             <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
+            <td>A soil sensor tells a farmer when the field is dry, so water is not wasted.</td>
+            <td>Checks that the readings match what is seen in the field.</td>
         </tr>
         <tr>
             <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
+            <td>A device with a default password can be hacked, and its data can be stolen.</td>
+            <td>Changes the default password and updates the device.</td>
         </tr>
     </tbody>
 </table>
 </div>
     </section>
 
+    <section class="project-group" id="local-needs">
+        <h2>A Local Technology Need</h2>
+        <h3>The need</h3>
+        <p>Students at my school often have slow or unstable Wi-Fi when many of them go online at the same time to submit online requirements.</p>
+        <h3>Who is affected</h3>
+        <p>Students who depend on school Wi-Fi and have no mobile data or home Internet, and teachers who give online activities.</p>
+        <h3>A computing solution</h3>
+        <p>The school can use software that shows how busy the network is at each hour, then schedule online activities at quieter times and give priority to school websites.</p>
+        <h3>A risk to manage</h3>
+        <p>Watching network use can expose what students do online, so the school should collect only the traffic totals it needs and follow the Data Privacy Act.</p>
+    </section>
+
 <aside class="quick-facts">
     <h2>Sources</h2>
     <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
         <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
+        <li><a href="https://www.da.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Agriculture</a></li>
+        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
         <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
     </ul>
 </aside>
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-    <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    <p>&copy; 2026 Nica L. Cepe | CCCS 101 Introduction to Computing</p>
+    <p>Adviser: Tiffany Pandes | Built with semantic HTML5 and CSS.</p>
 </footer>
 </body>
 </html>
