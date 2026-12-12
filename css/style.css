@@ -446,3 +446,10 @@ html::after {
 
 @media (max-width: 768px) { html::before, html::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { html::before, html::after { animation: none; } }
+/* About page: photo beside text */
+.profile { display: flex; gap: 2rem; align-items: center; margin: 1.5rem 0; }
+.profile img { width: 250px; height: auto; border-radius: var(--radius); }
+
+@media (max-width: 768px) {
+    .profile { flex-direction: column; }
+}
