@@ -11,7 +11,7 @@
 
 <header class="site-header">
     <div class="logo">
-        <a href="index.html">CCCS 101 Portfolio</a>
+        <a href="index.html">Nica L. Cepe</a>
     </div>
 <nav class="main-nav" aria-label="Main Navigation">
     <ul class="nav-links">
@@ -27,104 +27,113 @@
 
 <main id="main-content" class="container">
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>My Projects</h1>
+        <p class="subtitle">Artifacts from CCCS 101, with what I did and what I learned</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="computational-thinking">
+        <h2>Computational Thinking</h2>
         <div class="cards-grid">
 <article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
+    <h3>Grade Checker Flowchart</h3>
+    <p class="artifact-meta">Flowchart exercise | Flowchart | Skills: input, decision, flow of steps</p>
     <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
+        <img src="assets/images/grade-checker-flowchart.svg" alt="Flowchart that starts, inputs a grade, asks if the grade is at least 75, displays Passed if yes or Failed if no, then ends" width="800" height="450">
+        <figcaption>Flowchart of a grade checker with one yes or no decision.</figcaption>
     </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
+    <p><strong>What I did:</strong> I drew a flowchart that takes a grade and decides if the student passed, using a diamond for the decision and parallelograms for input and output.</p>
+    <p><strong>What I learned:</strong> A decision needs two clear paths, Yes and No, and both paths must lead to the same End.</p>
 </article>
 
 <article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
+    <h3>Allowance Checker Algorithm</h3>
+    <p class="artifact-meta">Pseudocode exercise | Pseudocode | Skills: variables, arithmetic, selection</p>
+    <figure>
+        <pre><code>START
+INPUT allowance, fare, meal
+SET remaining = allowance - fare - meal
+IF remaining &lt; 0 THEN
+    DISPLAY "Not enough allowance"
 ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
+    DISPLAY "Money left: ", remaining
 END IF
 END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
+        <figcaption>Pseudocode that checks if my daily allowance is enough.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I wrote pseudocode that subtracts my fare and meal from my allowance and tells me if the money is not enough.</p>
+    <p><strong>What I learned:</strong> The computation must happen before the IF test, because the test needs the value of remaining.</p>
 </article>
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-    </section>
-
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
+    <section class="project-group" id="systems-cli">
+        <h2>Systems and Command Line</h2>
         <div class="cards-grid">
 <article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
+    <h3>Decimal to Binary Conversion</h3>
+    <p class="artifact-meta">Data representation exercise | Diagram | Skills: binary, place values</p>
+    <figure>
+        <img src="assets/images/binary-13-diagram.svg" alt="Eight boxes with place values 128 down to 1. The bits 00001101 are filled in, showing that 8 plus 4 plus 1 equals 13" width="800" height="450">
+        <figcaption>The number 13 written in 8 bits, with the place value of each bit.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I converted the decimal number 13 to binary by choosing which place values add up to 13.</p>
+    <p><strong>What I learned:</strong> Each bit is only on or off, so a computer can store any number as a pattern of 1s and 0s.</p>
+</article>
+
+<article class="card">
+    <h3>Command-Line Folder Setup</h3>
+    <p class="artifact-meta">Command-line exercise | Terminal commands | Skills: navigation, folders, files</p>
+    <figure>
+        <pre><code>mkdir FP_Cepe
+cd FP_Cepe
+mkdir evidence
+cd cccs101-portfolio
+ls
+git status</code></pre>
+        <figcaption>Commands I used to create and check my project folders.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I used the terminal to make my project folder, move into it, list its files, and check the status of my work.</p>
+    <p><strong>What I learned:</strong> Checking where I am with ls before running a command helps me avoid working in the wrong folder.</p>
 </article>
         </div>
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
     </section>
 
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
+    <section class="project-group" id="networking-security">
+        <h2>Networking and Security</h2>
+        <div class="cards-grid">
+<article class="card">
+    <h3>Home Network Diagram</h3>
+    <p class="artifact-meta">Networking exercise | Network diagram | Skills: devices, router, Internet</p>
+    <figure>
+        <img src="assets/images/home-network-diagram.svg" alt="Diagram where a phone and a laptop connect by Wi-Fi to a router, which connects to a modem from the Internet provider, then to the Internet" width="800" height="450">
+        <figcaption>How my phone and laptop reach the Internet at home.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I drew how my devices connect to the router and how the router connects to the Internet provider.</p>
+    <p><strong>What I learned:</strong> Every device on my Wi-Fi shares one router, so a weak router password puts all of them at risk.</p>
+</article>
+
+<article class="card">
+    <h3>Privacy Choices for My Portfolio</h3>
+    <p class="artifact-meta">Security exercise | Checklist | Skills: data privacy, safe sharing</p>
+    <figure>
+        <ul>
+            <li>No home address</li>
+            <li>No phone number or birthday</li>
+            <li>No student ID number</li>
+            <li>Hometown shown as city only</li>
+        </ul>
+        <figcaption>Personal details I left out of this public website.</figcaption>
+    </figure>
+    <p><strong>What I did:</strong> I listed the personal details that must not appear on a public website and checked every page against the list.</p>
+    <p><strong>What I learned:</strong> Anyone can read a public site, so small details like an address or ID number can be misused if I post them.</p>
+</article>
+        </div>
+    </section>
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-    <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    <p>&copy; 2026 Nica L. Cepe | CCCS 101 Introduction to Computing</p>
+    <p>Adviser: Tiffany Pandes | Built with semantic HTML5 and CSS.</p>
 </footer>
 </body>
 </html>

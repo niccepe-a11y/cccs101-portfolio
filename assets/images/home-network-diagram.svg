@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+<rect width="800" height="450" fill="#ffffff"/>
+<g stroke="#1a2a5e" stroke-width="2" fill="#1a2a5e" stroke-linecap="round">
+<line x1="180" y1="110" x2="290" y2="205"/><line x1="180" y1="340" x2="290" y2="245"/>
+<line x1="430" y1="225" x2="480" y2="225"/><line x1="610" y1="225" x2="650" y2="225"/>
+</g>
+<g stroke="#1a2a5e" stroke-width="2" fill="#e8eeff">
+<rect x="40" y="80" width="140" height="60" rx="8"/><rect x="40" y="310" width="140" height="60" rx="8"/>
+<rect x="290" y="185" width="140" height="80" rx="8"/><rect x="480" y="185" width="130" height="80" rx="8"/>
+<ellipse cx="715" cy="225" rx="70" ry="45"/>
+</g>
+<g fill="#111">
+<text x="110" y="117">Phone</text><text x="110" y="347">Laptop</text>
+<text x="360" y="220">Wi-Fi</text><text x="360" y="245">router</text>
+<text x="545" y="220">Modem /</text><text x="545" y="245">ISP</text>
+<text x="715" y="231">Internet</text>
+<text x="215" y="140" font-size="15">Wi-Fi</text><text x="215" y="300" font-size="15">Wi-Fi</text>
+<text x="400" y="400" font-size="22" font-weight="bold">Home network: devices to the Internet</text>
+</g></svg>

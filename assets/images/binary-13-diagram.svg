@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">
+<rect width="800" height="450" fill="#ffffff"/>
+<text x="400" y="50" font-size="26" font-weight="bold" fill="#111">Decimal 13 as an 8-bit binary number</text>
+<text x="400" y="100" font-size="18" fill="#333">Place values (powers of 2)</text>
+<g stroke="#1a2a5e" stroke-width="2" fill="#e8eeff">
+<rect x="80" y="115" width="80" height="60"/><rect x="160" y="115" width="80" height="60"/><rect x="240" y="115" width="80" height="60"/><rect x="320" y="115" width="80" height="60"/><rect x="400" y="115" width="80" height="60"/><rect x="480" y="115" width="80" height="60"/><rect x="560" y="115" width="80" height="60"/><rect x="640" y="115" width="80" height="60"/>
+</g>
+<g stroke="#1a2a5e" stroke-width="2" fill="#ffffff">
+<rect x="80" y="200" width="80" height="60"/><rect x="160" y="200" width="80" height="60"/><rect x="240" y="200" width="80" height="60"/><rect x="320" y="200" width="80" height="60"/><rect x="400" y="200" width="80" height="60"/><rect x="480" y="200" width="80" height="60"/><rect x="560" y="200" width="80" height="60"/><rect x="640" y="200" width="80" height="60"/>
+</g>
+<g fill="#111">
+<text x="120" y="153">128</text><text x="200" y="153">64</text><text x="280" y="153">32</text><text x="360" y="153">16</text><text x="440" y="153">8</text><text x="520" y="153">4</text><text x="600" y="153">2</text><text x="680" y="153">1</text>
+<text x="120" y="238">0</text><text x="200" y="238">0</text><text x="280" y="238">0</text><text x="360" y="238">0</text><text x="440" y="238">1</text><text x="520" y="238">1</text><text x="600" y="238">0</text><text x="680" y="238">1</text>
+<text x="400" y="310" font-size="18" fill="#333">Bits (1 = on, 0 = off)</text>
+<text x="400" y="370" font-size="26" font-weight="bold">8 + 4 + 1 = 13</text>
+<text x="400" y="415" font-size="26" font-weight="bold">13 = 00001101</text>
+</g></svg>
