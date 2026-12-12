@@ -1,17 +1,28 @@
-
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web Development Fundamentals: Tools, HTML5 Semantics, and CSS Layouts
-   Section     : 11. Hands-on Laboratory Exercise 4: Constructing a Multi-Page Semantic Website
-   File        : css/lab4-base.css
-   Description : A copy of the Laboratory Exercise 4 stylesheet. eportfolio-
-                 additions.css loads after it and adds the e-portfolio rules.
-   ======================================================================== */
-
 /* ==========================================================================
-   CCCS 101: CORE DESIGN SYSTEM & STYLESHEET
-   Author: Tiffany Lyn O. Pandes, MSc.
+   CCCS 101 E-PORTFOLIO: SPACE THEME STYLESHEET
+   Author: Nica L. Cepe
+   Theme: black-and-blue deep space, sky-blue primary color, star-gold focus ring
    ========================================================================== */
+
+/* 0. Design Tokens: every color and size is named once here, then reused with var().
+   Change --color-primary below and every page that uses it changes at once. */
+:root {
+    --color-primary: #4da3ff;          /* sky blue: links, logo, headings accents, borders */
+    --color-primary-hover: #8cc4ff;    /* lighter blue for hover */
+    --color-on-primary: #03060f;       /* dark text used on top of the primary color */
+    --color-dark: #010308;             /* darkest space: footer and code blocks */
+    --color-page: #03060f;             /* page background */
+    --color-surface: #0a1226;          /* header, cards, table, reflections */
+    --color-tint: #0f1d3d;             /* table header row */
+    --color-glow: #0e2150;             /* soft glow at the top of the page */
+    --color-star: #dbe8ff;             /* the small stars in the background */
+    --color-text: #e6f0ff;             /* main text */
+    --color-muted: #aebfe0;            /* secondary text */
+    --color-subtle: #8fa3cc;           /* subtitle text */
+    --color-border: #1c2f5c;           /* lines around cards and tables */
+    --color-focus: #ffd36e;            /* star gold: keyboard focus outline */
+    --radius: 8px;                     /* rounded corners */
+}
 
 /* 1. Universal Box-Sizing & Margin Reset */
 *, *::before, *::after {
@@ -20,16 +31,43 @@
     padding: 0;
 }
 
-/* 2. Global Document Typography & Colors */
+/* 2. Global Document Typography & Colors
+   The background has three layers: a soft glow at the top, then two layers of tiny stars.
+   The stars are drawn with CSS only, so no image file is needed. */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
-    color: #1e293b;
-    background-color: #f8fafc;
+    color: var(--color-text);
+    background-color: var(--color-page);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, var(--color-glow), transparent 70%),
+        radial-gradient(1px 1px at 40px 60px, var(--color-star), transparent),
+        radial-gradient(1px 1px at 170px 140px, var(--color-star), transparent),
+        radial-gradient(1px 1px at 90px 260px, var(--color-star), transparent),
+        radial-gradient(1px 1px at 280px 90px, var(--color-star), transparent);
+    background-size: 100% 70vh, 210px 210px, 210px 210px, 330px 330px, 330px 330px;
+    background-repeat: no-repeat, repeat, repeat, repeat, repeat;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+/* Links: the browser's default blue is hard to read on a dark page, so set one link color */
+a {
+    color: var(--color-primary);
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+/* Demo helper (not a lesson block): responsive images.
+   Without it, a wide image would overflow its card. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 /* 3. Header & Navigation (Flexbox) */
@@ -38,14 +76,14 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 1.25rem 2rem;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .logo a {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-primary);
     text-decoration: none;
 }
 
@@ -56,7 +94,7 @@ body {
 }
 
 .nav-links a {
-    color: #475569;
+    color: var(--color-muted);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -64,12 +102,12 @@ body {
 
 .nav-links a:hover,
 .nav-links a:focus {
-    color: #1e3a8a;
+    color: var(--color-primary-hover);
 }
 
 .nav-links a.active {
-    color: #1e3a8a;
-    border-bottom: 2px solid #1e3a8a;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
     padding-bottom: 0.25rem;
 }
 
@@ -89,13 +127,13 @@ body {
 
 .hero-section h1 {
     font-size: 2.25rem;
-    color: #0f172a;
+    color: var(--color-text);
     margin-bottom: 0.75rem;
 }
 
 .subtitle {
     font-size: 1.125rem;
-    color: #64748b;
+    color: var(--color-subtle);
     margin-bottom: 1rem;
     font-weight: 500;
 }
@@ -110,9 +148,10 @@ body {
 
 .card {
     flex: 1 1 calc(33.333% - 1.5rem);
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    min-width: 0;   /* lets a card shrink below its content, so a long line in <pre> cannot stretch the page */
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
@@ -122,24 +161,24 @@ body {
 
 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
 }
 
 .card h3 {
     font-size: 1.25rem;
-    color: #1e3a8a;
+    color: var(--color-primary);
     margin-bottom: 0.75rem;
 }
 
 .card p {
-    color: #475569;
+    color: var(--color-muted);
     margin-bottom: 1.5rem;
     font-size: 0.95rem;
 }
 
 .btn {
     display: inline-block;
-    color: #1e3a8a;
+    color: var(--color-primary);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -157,21 +196,20 @@ body {
 .section-title,
 .project-group > h2 {
     font-size: 1.5rem;
-    color: #0f172a;
+    color: var(--color-text);
     margin-bottom: 1rem;
 }
 
-/* Project cards have no bottom link, so keep their content at the top.
-   (.card uses space-between to pin the home page "Explore" links to the bottom,
-   which would push short text to the bottom of a stretched project card.) */
+/* Project cards have no bottom link, so keep their content at the top */
 .project-group .card {
     justify-content: flex-start;
 }
 
 /* 7. Semantic Footer */
 .site-footer {
-    background-color: #0f172a;
-    color: #94a3b8;
+    background-color: var(--color-dark);
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
     text-align: center;
     padding: 2rem 1.5rem;
     font-size: 0.875rem;
@@ -182,71 +220,7 @@ body {
     margin-top: 0.5rem;
 }
 
-/* 8. Mobile Viewport Media Query */
-@media (max-width: 768px) {
-    .site-header {
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;            /* links drop to a new row if you add more pages later */
-        justify-content: center;
-        gap: 1rem;
-    }
-
-    .card {
-        flex: 1 1 100%;
-    }
-}
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-   Section     : 6. Design Polish: CSS Custom Properties and Visual Consistency
-                 7. Accessibility Audit: Testing Against WCAG 2.2
-                 3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                 5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                 4. Writing Reflective Narratives
-                 6. Design Polish: CSS Custom Properties and Visual Consistency
-   File        : css/eportfolio-additions.css
-   Description : Every CSS block from the e-portfolio lesson, in section
-                 order (0, then 13 to 19). Load it after lab4-base.css. In
-                 your own site these rules go at the end of css/style.css.
-   ======================================================================== */
-
-/* 0. Design Tokens: name each color and size once, then reuse it with var() */
-:root {
-    --color-primary: #1e3a8a;
-    --color-primary-hover: #1e40af;
-    --color-dark: #0f172a;
-    --color-text: #1e293b;
-    --color-muted: #475569;
-    --color-subtle: #64748b;
-    --color-border: #e2e8f0;
-    --color-surface: #ffffff;
-    --color-page: #f8fafc;
-    --color-tint: #eff6ff;
-    --color-focus: #93c5fd;
-    --radius: 8px;
-}
-
-/* Token example from the lesson: the logo color now comes from var(--color-primary) */
-.logo a {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-/* Demo helper (not a lesson block): responsive images, as in section 9 of a finished
-   Lab 4 stylesheet. Without it the flowchart image would overflow its card. */
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* 13. Skip Link: hidden above the page until a keyboard user presses Tab */
+/* 8. Skip Link: hidden above the page until a keyboard user presses Tab */
 .skip-link {
     position: absolute;
     top: -4rem;
@@ -254,7 +228,7 @@ img {
     z-index: 10;
     padding: 0.5rem 1rem;
     background-color: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-on-primary);
     border-radius: var(--radius);
     font-weight: 600;
 }
@@ -263,7 +237,7 @@ img {
     top: 1rem;
 }
 
-/* 14. Visible Keyboard Focus on every link, button, and scrollable table */
+/* 9. Visible Keyboard Focus on every link, button, and scrollable table */
 a:focus-visible,
 button:focus-visible,
 .table-wrap:focus-visible {
@@ -271,7 +245,7 @@ button:focus-visible,
     outline-offset: 2px;
 }
 
-/* 15. Artifact Cards: label line, figure, and caption */
+/* 10. Artifact Cards: label line, figure, and caption */
 .artifact-meta,
 .card .artifact-meta {
     margin-bottom: 0.75rem;
@@ -294,18 +268,13 @@ figcaption {
     color: var(--color-muted);
 }
 
-/* 16. Pseudocode and Code Blocks */
-/* A flex item never shrinks below its content by default (min-width: auto).
-   Without this rule, a long line inside <pre> stretches the card past the phone screen. */
-.card {
-    min-width: 0;
-}
-
+/* 11. Pseudocode and Code Blocks */
 pre {
     margin-bottom: 1rem;
     padding: 1rem;
     background-color: var(--color-dark);
-    color: #e2e8f0;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius);
     overflow-x: auto;
     font-size: 0.85rem;
@@ -316,7 +285,7 @@ code {
     font-family: Consolas, "Courier New", monospace;
 }
 
-/* 17. Accessible Data Table */
+/* 12. Accessible Data Table */
 /* The wrapper scrolls sideways on narrow screens, so the page itself never does */
 .table-wrap {
     overflow-x: auto;
@@ -332,7 +301,7 @@ table {
 caption {
     text-align: left;
     font-weight: 700;
-    color: var(--color-dark);
+    color: var(--color-text);
     padding-bottom: 0.5rem;
 }
 
@@ -349,7 +318,7 @@ thead th {
     color: var(--color-primary);
 }
 
-/* 18. Reflection Blocks and Side Lists */
+/* 13. Reflection Blocks and Side Lists */
 .reflection {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -368,14 +337,112 @@ thead th {
     margin-top: 0.75rem;
 }
 
-/* 19. Respect the "reduce motion" setting of the operating system */
-@media (prefers-reduced-motion: reduce) {
-    .card,
-    .nav-links a {
-        transition: none;
+/* 14. Mobile Viewport Media Query */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        gap: 1rem;
     }
 
-    .card:hover {
-        transform: none;
+    .nav-links {
+        flex-wrap: wrap;            /* links drop to a new row if there are more pages */
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .card {
+        flex: 1 1 100%;
     }
 }
+
+/* ===== ASTRONOMY: SATURN AND ISS ===== */
+:root { --color-primary: #7dd3fc; --color-primary-hover: #e0f2fe; }
+
+body {
+    background: #03050d radial-gradient(ellipse at 50% 0%, #14245a, transparent 65%) fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 120px, #bcd2ff, transparent),
+        radial-gradient(1px 1px at 150px 60px, #fff, transparent),
+        radial-gradient(2px 2px at 260px 210px, #ffe1a6, transparent);
+    background-size: 173px 173px, 191px 191px, 229px 229px, 397px 397px;
+}
+
+body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><defs><linearGradient id='p' x2='.3' y2='1'><stop offset='.2' stop-color='%23f8e3b5'/><stop offset='.4' stop-color='%23c99a62'/><stop offset='.55' stop-color='%23ecd09a'/><stop offset='.75' stop-color='%23a97848'/></linearGradient><radialGradient id='s' cx='.3' cy='.3' r='.75'><stop offset='.45' stop-opacity='0'/><stop offset='1' stop-opacity='.85'/></radialGradient></defs><g fill='none' stroke='%23d9c29a'><path transform='rotate(-18 100 70)' d='M12 70a88 22 0 0 1 176 0' stroke-width='9' opacity='.6'/></g><circle cx='100' cy='70' r='45' fill='url(%23p)'/><circle cx='100' cy='70' r='45' fill='url(%23s)'/><g fill='none' stroke='%23e8d5ae' transform='rotate(-18 100 70)'><path d='M12 70a88 22 0 0 0 176 0' stroke-width='9'/><path d='M4 70a96 27 0 0 0 192 0' stroke-width='2'/></g></svg>"),
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><g transform='rotate(-12 100 65)'><path d='M8 65H192' stroke='%23cbd5e1' stroke-width='5'/><g fill='%231d4ed8' stroke='%23fbbf24' stroke-width='1.5'><path d='M14 8h20v50H14zM40 8h20v50H40zM14 72h20v50H14zM40 72h20v50H40zM140 8h20v50h-20zM166 8h20v50h-20zM140 72h20v50h-20zM166 72h20v50h-20z'/></g><g fill='%23e2e8f0'><rect x='88' y='32' width='24' height='66' rx='11'/><rect x='72' y='56' width='56' height='18' rx='9'/></g><circle cx='100' cy='65' r='5' fill='%2338bdf8'/></g></svg>");
+    background-repeat: no-repeat;
+    background-size: 190px, 170px;
+    background-position: 1% 20%, 98% 22%;
+    animation: float 6s ease-in-out infinite alternate;
+}
+
+@keyframes float { to { transform: translateY(14px); } }
+
+.site-header { background: rgba(3, 7, 20, 0.85); }
+
+.card,
+.reflection {
+    background: rgba(12, 20, 45, 0.85);
+    border-color: #2b3f73;
+    border-radius: 16px;
+}
+
+.card:hover {
+    border-color: #7dd3fc;
+    box-shadow: 0 0 24px rgba(125, 211, 252, 0.35);
+}
+
+@media (max-width: 768px) { body::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+/* ===== ASTRONAUT, ROCKET, SHOOTING STAR ===== */
+html::before,
+html::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* Astronaut */
+html::before {
+    left: 1.5%;
+    bottom: 8%;
+    width: 140px;
+    height: 180px;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'><g transform='rotate(-12 60 80)' stroke='%23e8edf5' stroke-linecap='round' fill='none'><path d='M42 76L18 96M78 76L104 56' stroke-width='15'/><path d='M50 110L42 142M70 110L84 138' stroke-width='18'/><rect x='34' y='60' width='52' height='58' rx='18' fill='%23e8edf5' stroke='none'/><circle cx='60' cy='42' r='28' fill='%23f8fafc' stroke='none'/><ellipse cx='60' cy='43' rx='20' ry='17' fill='%230b1b3f' stroke='%237dd3fc' stroke-width='3'/><path d='M49 38q5-8 14-7' stroke='%23fff' stroke-width='3'/><rect x='47' y='78' width='26' height='18' rx='4' fill='%2394a3b8' stroke='none'/><circle cx='54' cy='87' r='3' fill='%23ef4444' stroke='none'/><circle cx='66' cy='87' r='3' fill='%2338bdf8' stroke='none'/></g></svg>");
+    animation: float 5s ease-in-out infinite alternate;
+}
+
+/* Rocket */
+html::after {
+    right: 2%;
+    bottom: 8%;
+    width: 130px;
+    height: 190px;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 180'><g transform='rotate(25 60 90)'><path d='M45 122Q60 180 75 122Z' fill='%23f97316'/><path d='M51 122Q60 158 69 122Z' fill='%23fde047'/><path d='M40 85L16 128L42 118ZM80 85L104 128L78 118Z' fill='%23dc2626'/><path d='M60 8Q90 45 80 122H40Q30 45 60 8Z' fill='%23e8edf5'/><path d='M60 8Q73 23 78 42H42Q47 23 60 8Z' fill='%23dc2626'/><circle cx='60' cy='68' r='13' fill='%230ea5e9' stroke='%2364748b' stroke-width='5'/></g></svg>");
+    animation: float 4s ease-in-out infinite alternate-reverse;
+}
+
+/* Shooting star */
+.hero-section {
+    background: linear-gradient(160deg, transparent 49.6%, rgba(190, 225, 255, 0.8) 50%, transparent 50.4%) 92% 0 / 160px 60px no-repeat;
+}
+
+@media (max-width: 768px) { html::before, html::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { html::before, html::after { animation: none; } }
